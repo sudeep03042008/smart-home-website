@@ -77,6 +77,10 @@ section{padding:110px 40px}
 .mem .ph2{aspect-ratio:16/10;border-radius:18px;display:grid;place-items:center;font-size:64px;color:#fff;letter-spacing:-.04em}
 .mem h5{font-weight:400;font-size:18px;margin-top:14px}
 .mem span{color:var(--mute);font-size:14px}
+.mem .ph2.pic{overflow:hidden;background:#1a1a1a;aspect-ratio:1/1;position:relative;display:block}
+.team{align-items:start}
+.mem .ph2.pic img{position:relative;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mem:hover .ph2.pic img{transform:scale(1.04)}
 
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
 .q{border-top:1px solid var(--line);padding:22px 0;cursor:pointer}
