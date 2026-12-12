@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeSync · Smart Home Automation System</title>
+<meta name="description" content="HomeSync: an interactive smart home dashboard for our OOP Hackathon project (Problem 29). Devices, rooms, scenes, undo, rules, guest mode and energy tracking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23151515%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23e7b77a%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="hero">
+ <div class="par"><div class="photos"><div class="hp" style="background-image:url(assets/img/hero-living-room.jpg)"></div><div class="hp" style="background-image:url(assets/img/card-devices.jpg)"></div><div class="hp" style="background-image:url(assets/img/card-movie-night.jpg)"></div><div class="hp" style="background-image:url(assets/img/card-motion-sensor.jpg)"></div></div></div>
+ <nav>
+  <div class="logo">✦ HomeSync</div>
+  <div class="links"><a href="#devices">Devices</a><a href="#scenes">Scenes</a><a href="#team">Team</a><a href="#articles">Articles</a><a href="https://github.com/" class="gh" target="_blank" rel="noopener">GitHub ↗</a></div>
+ </nav>
+
+
+ <h1><span class="ln"><span>Smart Home</span></span><span class="ln"><span>Automation</span></span></h1>
+
+ <div class="stack">
+  <div class="acc"><div class="hd"><span class="ic" style="background-image:url(assets/img/card-devices.jpg)"></span>Rooms &amp; devices</div>
+   <div class="bd"><div class="bi"><p>Lights, fans, AC, door lock and camera, grouped into rooms with the Composite pattern.</p><div class="chips"><span>Rooms</span><span>Devices</span><span>Polymorphism</span></div></div></div></div>
+  <div class="acc"><div class="hd"><span class="ic" style="background-image:url(assets/img/card-movie-night.jpg)"></span>Scenes &amp; undo</div>
+   <div class="bd"><div class="bi"><p>One tap runs Movie Night. Every action is a Command, so any step can be undone.</p><div class="chips"><span>Command</span><span>Undo</span><span>Scenes</span></div></div></div></div>
+  <div class="acc"><div class="hd"><span class="ic" style="background-image:url(assets/img/card-motion-sensor.jpg)"></span>Rules &amp; sensors</div>
+   <div class="bd"><div class="bi"><p>Motion after 11 PM turns on the hallway light. Sensors notify the rule engine.</p><div class="chips"><span>Observer</span><span>Rules</span><span>Guest mode</span></div></div></div></div>
+ </div>
+ <div class="shade"></div>
+</header>
+<main class="sheet">
+
+<section>
+ <div class="row"><span class="label">Built with</span>
+  <div class="marquee"><div class="logos"><span>☕ Java</span><span>⌘ Command</span><span>◫ Composite</span><span>◉ Observer</span><span>⚡ Energy</span><span>✦ Polymorphism</span><span>☕ Java</span><span>⌘ Command</span><span>◫ Composite</span><span>◉ Observer</span><span>⚡ Energy</span><span>✦ Polymorphism</span></div></div></div>
+ <h2 class="statement">Turning our Java console program<br><em>into a live home you can click, control and undo.</em><br><a class="btn" href="#dashboard">Open the dashboard</a></h2>
+</section>
+
+<section class="turn" id="turn"><div class="pin">
+ <div class="card"><div class="img"></div><div class="cap"><span>{ INSIDE THE HOME }</span><b>Rooms</b><i>Three rooms, six smart devices, one controller.</i></div></div>
+ <div class="tl l1">Let&rsquo;s turn our code</div>
+ <div class="tl l2">into a smart home</div>
+</div></section>
+
+<section id="devices" style="padding-top:40px">
+ <div class="svc"><h3>Living room</h3><div class="items"><span>Light</span><span>Fan</span><span>Air conditioner</span><span>Smart TV scene</span></div><div class="thumbs"><i style="background-image:url(assets/img/hero-living-room.jpg)"></i><i style="background-image:url(assets/img/card-movie-night.jpg)"></i></div></div>
+ <div class="svc"><h3>Hallway</h3><div class="items"><span>Light</span><span>Motion sensor</span><span>Camera</span></div><div class="thumbs"><i style="background-image:url(assets/img/card-motion-sensor.jpg)"></i><i style="background-image:url(assets/img/thumb-camera.jpg)"></i></div></div>
+ <div class="svc"><h3>Entrance</h3><div class="items"><span>Door lock</span><span>Guest access</span></div><div class="thumbs"><i style="background-image:url(assets/img/thumb-smart-lock.jpg)"></i><i style="background-image:url(assets/img/card-devices.jpg)"></i></div></div>
+
+ <div class="panel" id="dashboard">
+  <div class="ph"><span class="ttl">Dashboard</span>
+   <div class="tabs" id="tabs"><b class="on" data-room="All">All</b><b data-room="Living room">Living room</b><b data-room="Hallway">Hallway</b><b data-room="Entrance">Entrance</b></div></div>
+  <div class="bar">
+   <div class="clockbox"><div class="ct"><span>Home clock</span><b id="clock">21:30</b><small id="night"></small></div>
+    <input type="range" id="time" min="0" max="1439" step="5" value="1290" aria-label="Time of day"></div>
+   <div class="btns">
+    <button id="late" class="ghost">Jump to 23:05</button>
+    <button id="motion" class="ghost">Simulate motion</button>
+    <span class="gm">Guest mode <button class="sw" id="guest" role="switch" aria-label="Guest mode"></button></span>
+    <button id="houseOff" class="ghost">House off</button>
+    <button id="undo" class="solid">↶ Undo <i id="undoN">0</i></button>
+   </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="bottom"><div class="log" id="log"></div><div class="energy" id="energy"></div></div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="n">6</div><div class="t">Smart devices</div></div>
+  <div class="stat"><div class="n">3</div><div class="t">Rooms</div></div>
+  <div class="stat"><div class="n" id="kwhStat">3.19</div><div class="t">kWh used today</div></div>
+  <div class="stat"><div class="n">4</div><div class="t">Design patterns</div></div>
+ </div>
+</section>
+
+<section id="scenes">
+ <div class="head2"><div class="big">Scenes</div><p>Run a whole mood with one tap. Each scene is a list of commands, so Undo walks it back step by step.</p></div>
+ <div class="plans">
+  <div class="plan"><h4>Good Night</h4><p>Everything off, doors locked, hallway rule armed for late-night motion.</p>
+   <ul><li>All lights off</li><li>Fan &amp; AC off, hallway light off</li><li>Front door locked</li><li>Motion rule active</li></ul>
+   <div class="foot"><span>5 commands</span><button data-scene="Good Night">Run scene</button></div></div>
+  <div class="plan dark"><h4>Movie Night <span class="pill">Popular</span></h4><p>Dim lights, cool the room and lock up, so nothing interrupts the film.</p>
+   <ul><li>Living light 20%</li><li>AC 22°</li><li>Front door locked</li><li>Undo any step</li></ul>
+   <div class="foot"><span>3 commands</span><button data-scene="Movie Night">Run scene</button></div></div>
+ </div>
+</section>
+
+<section id="team">
+ <div class="head2"><div class="big">Our team</div><p>OOP Hackathon · Problem 29 · Smart Home Automation System.</p></div>
+ <div class="team">
+  <div class="mem"><div class="ph2" style="background:linear-gradient(160deg,#d9a463,#8a5a2b)"><b>S</b></div><h5>Sudeep</h5><span>Java core &amp; patterns</span></div>
+  <div class="mem"><div class="ph2" style="background:linear-gradient(160deg,#4f8c78,#16342c)"><b>S</b></div><h5>Shusanth</h5><span>Front-end &amp; slides</span></div>
+ </div>
+</section>
+
+<section id="articles" class="arts">
+ <div class="ah"><div class="big">Articles</div><p>Short write-ups on how we built HomeSync and the OOP ideas behind it.</p></div>
+ <div class="agrid">
+  <a class="art" href="#" data-speed="0"><div class="aimg"><i style="background-image:url(assets/img/article-speaker.jpg)"></i></div><span class="date">Nov 28, 2026</span><h4>Undo anything: the Command pattern in our smart home</h4></a>
+  <a class="art" href="#" data-speed="-0.14"><div class="aimg"><i style="background-image:url(assets/img/article-homepod.jpg)"></i></div><span class="date">Dec 3, 2026</span><h4>Rooms as devices: how Composite keeps the code simple</h4></a>
+  <a class="art" href="#" data-speed="0.06"><div class="aimg"><i style="background-image:url(assets/img/article-thermostat.jpg)"></i></div><span class="date">Dec 8, 2026</span><h4>Counting every kWh: energy tracking with polymorphism</h4></a>
+ </div>
+</section>
+
+<section>
+ <div class="faq">
+  <div class="big">Know how<br>it works</div>
+  <div>
+   <div class="q open"><div class="t">How does Undo work?<i>+</i></div><div class="a"><div><p>Every button press creates a Command object. It is pushed on a stack, and Undo pops it and calls undo().</p></div></div></div>
+   <div class="q"><div class="t">What happens after 11 PM?<i>+</i></div><div class="a"><div><p>The motion sensor notifies the RuleEngine (Observer). If the time is 23:00 or later, the hallway light turns on.</p></div></div></div>
+   <div class="q"><div class="t">What can a guest do?<i>+</i></div><div class="a"><div><p>Guests can use lights and fans, but locks and the camera return "Access denied".</p></div></div></div>
+   <div class="q"><div class="t">How is energy tracked?<i>+</i></div><div class="a"><div><p>Each device has a power rating. On-time × watts gives kWh per device and a total for the house.</p></div></div></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="braces">{ OOP HACKATHON }</div>
+ <div class="big"><span class="ln">Let's make your</span><span class="ln" style="padding-left:12vw"><em>home think for itself.</em></span></div>
+ <div class="bot"><span>✦ HomeSync · Smart Home Automation System</span><a href="https://github.com/" class="gh" target="_blank" rel="noopener">Source code on GitHub ↗</a><span>Sudeep · Shusanth · Photos: Unsplash</span></div>
+</footer>
+</main>
+
+<script src="js/home.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
