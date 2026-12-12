@@ -1,6 +1,8 @@
 # HomeSync · Smart Home Automation System
 
 Front-end website for our OOP Hackathon project, **Problem 29: Smart Home Automation System**.
+**Live site:** https://sudeep03042008.github.io/smart-home-website/
+
 It is an interactive version of our Java program: you can control devices, run scenes, undo actions,
 trigger the late-night motion rule, switch on guest mode and watch energy use update live.
 
