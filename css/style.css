@@ -317,10 +317,10 @@ footer .bot a.gh:hover{color:#fff}
 .turn .pin,.hero{contain:paint}
 
 /* Glow button (matches the premium glow button reference) */
-.glow-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:34px;padding:1.5px;border-radius:100px;overflow:hidden;isolation:isolate;cursor:pointer;background:#1a1a1a;box-shadow:0 0 0 1px #151515,-4px -2px 76px 12px rgba(21,21,21,.24),0 0 28px 3px rgba(21,21,21,.16),0 18px 38px -8px rgba(21,21,21,.24);letter-spacing:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .5s}
-.glow-btn:hover{transform:scale(1.02);box-shadow:0 0 0 1px #151515,-4px -2px 90px 16px rgba(21,21,21,.3),0 0 32px 4px rgba(21,21,21,.2),0 20px 42px -8px rgba(21,21,21,.28)}
+.glow-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:34px;padding:2px;border-radius:100px;overflow:hidden;isolation:isolate;cursor:pointer;background:#1a1a1a;box-shadow:0 0 0 1px #151515,-4px -2px 78px 13px rgba(21,21,21,.3),0 0 28px 3px rgba(21,21,21,.2),0 18px 38px -8px rgba(21,21,21,.3);letter-spacing:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .5s}
+.glow-btn:hover{transform:scale(1.02);box-shadow:0 0 0 1px #151515,-4px -2px 92px 17px rgba(21,21,21,.36),0 0 32px 4px rgba(21,21,21,.24),0 20px 42px -8px rgba(21,21,21,.34)}
 .glow-btn:active{transform:scale(.98);transition-duration:.2s}
-.gb-spin{position:absolute;left:50%;top:50%;width:2000px;height:2000px;z-index:0;background:conic-gradient(transparent 0%,#fff 20%,transparent 50%);transform:translate(-50%,-50%) rotate(0deg);animation:gb-spin 3s linear infinite;will-change:transform;pointer-events:none}
+.gb-spin{position:absolute;left:50%;top:50%;width:2000px;height:2000px;z-index:0;background:conic-gradient(transparent 0%,rgba(255,255,255,.5) 13%,#fff 20%,rgba(255,255,255,.5) 27%,transparent 50%);transform:translate(-50%,-50%) rotate(0deg);animation:gb-spin 3s linear infinite;will-change:transform;pointer-events:none}
 .glow-btn.off .gb-spin{animation-play-state:paused}
 @keyframes gb-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.gb-in{position:relative;z-index:1;display:flex;align-items:center;padding:16px 32px;border-radius:98.5px;background:rgba(13,13,13,.75);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);font-size:22px;font-weight:400;line-height:1;color:#fff;white-space:nowrap}
+.gb-in{position:relative;z-index:1;display:flex;align-items:center;padding:16px 32px;border-radius:98px;background:rgba(13,13,13,.75);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);font-size:22px;font-weight:400;line-height:1;color:#fff;white-space:nowrap}
