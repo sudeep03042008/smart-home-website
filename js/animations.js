@@ -51,3 +51,6 @@ addEventListener('resize',layout);layout();
 const first=new Image();first.src=hps[0].style.backgroundImage.slice(5,-2);
 Promise.race([Promise.all([document.fonts.ready,first.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,3000))]).then(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('ready');show(0);layout();
  setTimeout(()=>['rooms-house-dusk','card-devices','card-movie-night','card-motion-sensor','article-speaker','article-homepod','article-thermostat'].forEach(n=>{const i=new Image();i.src=`assets/img/${n}.jpg`;i.decode&&i.decode().catch(()=>{})}),1200)}));
+
+// Pause the glow button's spinning light while it is off screen
+document.querySelectorAll('.glow-btn').forEach(b=>new IntersectionObserver(([e])=>b.classList.toggle('off',!e.isIntersecting)).observe(b));
