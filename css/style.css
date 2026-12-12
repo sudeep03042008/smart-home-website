@@ -317,8 +317,8 @@ footer .bot a.gh:hover{color:#fff}
 .turn .pin,.hero{contain:paint}
 
 /* Glow button (matches the premium glow button reference) */
-.glow-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:34px;padding:1.5px;border-radius:100px;overflow:hidden;isolation:isolate;cursor:pointer;background:#1a1a1a;box-shadow:0 0 0 1px #151515,-4px -2px 60px 6px rgba(21,21,21,.08),0 0 20px 0 rgba(21,21,21,.06),0 12px 26px -10px rgba(21,21,21,.12);letter-spacing:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .5s}
-.glow-btn:hover{transform:scale(1.02);box-shadow:0 0 0 1px #151515,-4px -2px 70px 10px rgba(21,21,21,.12),0 0 24px 2px rgba(21,21,21,.08),0 14px 30px -10px rgba(21,21,21,.16)}
+.glow-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:34px;padding:1.5px;border-radius:100px;overflow:hidden;isolation:isolate;cursor:pointer;background:#1a1a1a;box-shadow:0 0 0 1px #151515,-4px -2px 72px 10px rgba(21,21,21,.14),0 0 26px 2px rgba(21,21,21,.1),0 16px 34px -9px rgba(21,21,21,.16);letter-spacing:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .5s}
+.glow-btn:hover{transform:scale(1.02);box-shadow:0 0 0 1px #151515,-4px -2px 86px 14px rgba(21,21,21,.19),0 0 30px 4px rgba(21,21,21,.13),0 18px 38px -9px rgba(21,21,21,.2)}
 .glow-btn:active{transform:scale(.98);transition-duration:.2s}
 .gb-spin{position:absolute;left:50%;top:50%;width:2000px;height:2000px;z-index:0;background:conic-gradient(transparent 0%,#fff 20%,transparent 50%);transform:translate(-50%,-50%) rotate(0deg);animation:gb-spin 3s linear infinite;will-change:transform;pointer-events:none}
 .glow-btn.off .gb-spin{animation-play-state:paused}
